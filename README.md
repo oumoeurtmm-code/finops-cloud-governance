@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-boto3-3776AB?style=flat&logo=python&logoColor=white)
 ![Status](https://img.shields.io/badge/status-active-brightgreen?style=flat)
 
-Production-grade AWS FinOps and cloud cost governance framework built by a **FinOps Certified Practitioner** and AWS Solutions Architect. Covers the full FinOps lifecycle: cost visibility, allocation, optimization, and governance — with real automation scripts and Python dashboards.
+AWS FinOps governance lab covering cost visibility, tagging, and cost allocation. Start with the offline tagging exercise; the related Cost Explorer dashboard is a separate prototype. This repository does not claim production deployment.
 
 > Built by an IT professional with 13+ years of enterprise infrastructure experience, US Navy Veteran, transitioning into cloud cost engineering and governance roles.
 
@@ -15,9 +15,9 @@ Production-grade AWS FinOps and cloud cost governance framework built by a **Fin
 
 | Module | Description | Status |
 |---|---|---|
-| [Tagging Policy](./tagging-policy/) | Enterprise tagging standard, enforcement scripts, compliance audit | ✅ Complete |
+| [AWS Cost Allocation Tagging Standard](./tagging-policy/tagging-standard.md) | Documented tagging standard and offline validation exercise | Lab |
 | [Budget Alerts & Anomaly Detection](./budget-alerts/) | AWS Budgets + Cost Anomaly Detection + SNS alerting + Slack webhook | ✅ Complete |
-| [Cost Explorer Dashboard](./cost-explorer-dashboard/) | Python terminal dashboard — cost by service, by tag, 7-day trend, right-sizing recs | ✅ Complete |
+| [Cost Explorer Dashboard](https://github.com/oumoeurtmm-code/aws-cloud-labs/blob/master/finops-projects/aws-cost-explorer-dashboard/README.md) | Python terminal dashboard in the separate AWS Cloud Labs repository | Prototype |
 | [Cost Optimization Playbook](./cost-optimization/) | Savings Plans, Reserved Instances, right-sizing, idle resource cleanup | 🔵 In Progress |
 | [Chargeback & Showback Model](./chargeback-model/) | Team-level cost allocation, reporting templates, stakeholder dashboards | 🔵 In Progress |
 | [FinOps Maturity Assessment](./maturity-assessment/) | Crawl/Walk/Run scoring model mapped to FinOps Foundation framework | 📝 Planned |
@@ -39,10 +39,8 @@ Production-grade AWS FinOps and cloud cost governance framework built by a **Fin
 ```
 finops-cloud-governance/
 ├── tagging-policy/
-│   ├── tagging-standard.md          # Enterprise tagging schema
-│   ├── scripts/
-│   │   ├── audit-tags.sh            # Find untagged resources
-│   │   └── enforce-tags.py          # Auto-tag resources by policy
+│   ├── tagging-standard.md          # Portfolio tagging standard and walkthrough
+│   └── check-project-tags.py        # Offline exercise and self-tests
 ├── budget-alerts/
 │   ├── scripts/
 │   │   ├── create-budgets.sh        # 3-tier AWS Budgets + SNS
@@ -50,12 +48,6 @@ finops-cloud-governance/
 │   │   ├── check-anomalies.sh       # CLI anomaly status checker
 │   │   └── cleanup.sh              # Full teardown
 │   ├── monitor.py                   # Python financial health dashboard
-├── cost-explorer-dashboard/
-│   ├── dashboard.py                 # ASCII terminal dashboard
-│   ├── scripts/
-│   │   ├── setup.sh                # Read-only IAM policy for CE API
-│   │   ├── query-costs.sh          # CLI cost queries with --days flag
-│   │   └── cleanup.sh
 ├── cost-optimization/
 │   ├── savings-plans-strategy.md
 │   ├── right-sizing-guide.md
@@ -70,7 +62,7 @@ finops-cloud-governance/
 
 ## Tagging Standard (Summary)
 
-All resources in this framework use a consistent tagging schema for cost allocation:
+The lab proposes this tagging schema for supported resources in scope:
 
 | Tag Key | Example Value | Purpose |
 |---|---|---|
@@ -83,7 +75,11 @@ All resources in this framework use a consistent tagging schema for cost allocat
 
 ---
 
-## Prerequisites
+## Start Here: Offline Tagging Lab
+
+Read the [standard and walkthrough](./tagging-policy/tagging-standard.md), then run `python3 tagging-policy/check-project-tags.py` from the repository root. No AWS account is needed for this exercise.
+
+## Prerequisites for Live AWS Examples
 
 ```bash
 # AWS CLI v2
@@ -120,20 +116,9 @@ bash scripts/cleanup.sh
 
 ---
 
-## Quick Start — Cost Explorer Dashboard
+## Cost Explorer Dashboard Prototype
 
-```bash
-cd cost-explorer-dashboard
-
-# Set up read-only IAM access for Cost Explorer API
-bash scripts/setup.sh
-
-# Run the dashboard
-python3 dashboard.py
-
-# Query specific time windows
-bash scripts/query-costs.sh --days 30
-```
+The dashboard prototype lives in [AWS Cloud Labs](https://github.com/oumoeurtmm-code/aws-cloud-labs/blob/master/finops-projects/aws-cost-explorer-dashboard/README.md), not in this repository. Follow that project’s prerequisites for any live run.
 
 ---
 
